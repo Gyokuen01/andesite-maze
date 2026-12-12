@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANDESITE — Maze of the Nine Terraces</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="layout">
+  <section id="stage-wrap">
+    <canvas id="stage" width="920" height="680" aria-label="Andesite maze board"></canvas>
+    <div id="toast" role="status"></div>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <p id="overlay-kicker">TERRACE CLEARED</p>
+        <h2 id="overlay-title">The gate stands open</h2>
+        <div id="overlay-stars" aria-label="star rating"></div>
+        <dl id="overlay-stats"></dl>
+        <div id="overlay-actions">
+          <button id="overlay-next" type="button">Climb to the next terrace</button>
+          <button id="overlay-again" type="button">Run this terrace again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <aside id="hud">
+    <header>
+      <h1>ANDESITE</h1>
+      <p class="subtitle">Maze of the Nine Terraces</p>
+      <p id="terrace-name">Terrace I · Moss Steps</p>
+    </header>
+    <div id="clock-row">
+      <div class="clock-box">
+        <span class="clock-label">TIME</span>
+        <span id="clock">00:00.0</span>
+      </div>
+      <div class="clock-box small">
+        <span class="clock-label">PAR</span>
+        <span id="par">01:30</span>
+      </div>
+      <div class="clock-box small">
+        <span class="clock-label">BEST</span>
+        <span id="best">—</span>
+      </div>
+    </div>
+    <div id="counters">
+      <div class="counter"><span id="steps">0</span><label>steps</label></div>
+      <div class="counter"><span id="seals">○ ○ ○</span><label>sun-seals</label></div>
+      <div class="counter"><span id="hints">0</span><label>hints</label></div>
+    </div>
+    <div id="explored-row">
+      <span>Surveyed</span>
+      <div id="explored-track"><div id="explored-fill"></div></div>
+      <span id="explored-pct">0%</span>
+    </div>
+    <figure id="map-figure">
+      <canvas id="minimap" width="288" height="158" aria-label="Survey map that fills as you explore"></canvas>
+      <figcaption>Survey map — it fills as you walk. Gold star: the gate.</figcaption>
+    </figure>
+    <p id="message">Find the 3 sun-seals to unbar the golden gate, then step through.</p>
+    <nav id="buttons">
+      <button id="btn-hint" type="button">Hint thread (+3s)</button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-new" type="button">New maze</button>
+      <button id="btn-sound" type="button">Sound on</button>
+    </nav>
+    <div id="terraces" role="group" aria-label="Choose a terrace">
+      <button type="button" data-level="0">I · Moss Steps</button>
+      <button type="button" data-level="1">II · Rain Court</button>
+      <button type="button" data-level="2">III · Sun Crown</button>
+    </div>
+    <footer>
+      <p><strong>Move</strong> WASD / arrow keys, or click any corridor to walk there.</p>
+      <p><strong>H</strong> hint · <strong>P</strong> pause · <strong>R</strong> restart · <strong>M</strong> sound</p>
+      <p>Beware the pale wisps: a touch costs +5s. Seed <span id="seed-label"></span></p>
+    </footer>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
